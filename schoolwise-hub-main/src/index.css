@@ -1,0 +1,366 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 18%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 8%;
+
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.9rem;
+
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 210 20% 96%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 220 16% 16%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 220 14% 20%;
+    --sidebar-ring: 217 91% 60%;
+
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 215 16% 47%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 210 20% 96%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 217 91% 64%;
+    --primary-foreground: 0 0% 7%;
+
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 215 14% 65%;
+
+    --accent: 0 0% 16%;
+    --accent-foreground: 210 20% 96%;
+
+    --success: 142 69% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 56%;
+    --warning-foreground: 0 0% 8%;
+
+    --info: 217 91% 64%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 64%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 217 91% 64%;
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 210 20% 96%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 217 91% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply rounded-full bg-muted/60;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/20 hover:bg-muted-foreground/30;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .dashboard-grid {
+    @apply grid gap-4 md:gap-6;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .sidebar-menu-item {
+    @apply flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sidebar-foreground/80 transition-all duration-300 hover:bg-sidebar-accent hover:text-sidebar-foreground;
+  }
+
+  .sidebar-menu-item-active {
+    @apply sidebar-menu-item bg-sidebar-accent text-sidebar-foreground font-medium;
+  }
+
+  .data-table {
+    @apply w-full border-collapse;
+  }
+
+  .data-table th {
+    @apply border-b bg-muted/50 px-4 py-3 text-left text-sm font-semibold text-muted-foreground;
+  }
+
+  .data-table td {
+    @apply border-b px-4 py-3 text-sm;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-muted/30;
+  }
+
+  .page-header {
+    @apply mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-foreground;
+  }
+
+  .page-description {
+    @apply text-muted-foreground;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center rounded-full bg-warning/10 px-2.5 py-0.5 text-xs font-medium text-warning;
+  }
+
+  .badge-destructive {
+    @apply inline-flex items-center rounded-full bg-destructive/10 px-2.5 py-0.5 text-xs font-medium text-destructive;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center rounded-full bg-info/10 px-2.5 py-0.5 text-xs font-medium text-info;
+  }
+
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .avatar-with-status {
+    @apply relative inline-flex;
+  }
+
+  .avatar-status {
+    @apply absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-card;
+  }
+
+  .avatar-status-online {
+    @apply avatar-status bg-success;
+  }
+
+  .avatar-status-offline {
+    @apply avatar-status bg-muted-foreground;
+  }
+
+  .notification-dot {
+    @apply absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground shadow-lg;
+  }
+
+  .glass {
+    @apply bg-white/75 backdrop-blur-xl dark:bg-white/5;
+  }
+
+  .glass-dark {
+    @apply bg-black/25 backdrop-blur-xl;
+  }
+
+  .premium-card {
+    @apply rounded-3xl border border-border bg-card shadow-[0_10px_30px_-18px_rgba(15,23,42,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.2)];
+  }
+
+  .surface-gradient {
+    background-image: linear-gradient(180deg, hsl(var(--background)), hsl(var(--card)));
+  }
+
+  .module-attendance {
+    @apply bg-info/10 text-info;
+  }
+
+  .module-fees {
+    @apply bg-success/10 text-success;
+  }
+
+  .module-alerts {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .module-academics {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .status-info {
+    @apply bg-info/10 text-info;
+  }
+
+  .status-success {
+    @apply bg-success/10 text-success;
+  }
+
+  .status-warning {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .status-danger {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .empty-state {
+    @apply flex min-h-[220px] items-center justify-center rounded-3xl border border-dashed bg-muted/25 p-8 text-center text-muted-foreground;
+  }
+
+  .skeleton-shimmer {
+    @apply relative overflow-hidden rounded-2xl bg-muted;
+  }
+
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.12), transparent);
+    animation: shimmer 1.8s infinite;
+  }
+
+  .status-dot-alert {
+    @apply inline-flex h-2.5 w-2.5 rounded-full bg-destructive;
+    animation: alertBlink 1.8s ease-in-out infinite;
+  }
+
+  .status-glow-success {
+    box-shadow: 0 0 0 0 hsl(var(--success) / 0.25);
+    animation: successPulse 2.4s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.25s ease-out;
+  }
+
+  .animate-enter {
+    animation: enterUp 0.42s ease-out both;
+  }
+
+  .animate-enter-delay-1 {
+    animation: enterUp 0.42s ease-out 0.05s both;
+  }
+
+  .animate-enter-delay-2 {
+    animation: enterUp 0.42s ease-out 0.1s both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes enterUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes successPulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--success) / 0.12); }
+    50% { box-shadow: 0 0 0 6px hsl(var(--success) / 0); }
+  }
+
+  @keyframes alertBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
