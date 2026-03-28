@@ -12,6 +12,7 @@ import { SchoolStructureProvider } from "@/contexts/SchoolStructureContext";
 import { AttendanceProvider } from "@/contexts/AttendanceContext";
 import { LearningModulesProvider } from "@/contexts/LearningModulesContext";
 import { MarksProvider } from "@/contexts/MarksContext";
+import { WorkspaceDomainProvider } from "@/contexts/WorkspaceDomainContext";
 import { appRoutes } from "@/config/rbac";
 import LoginPage from "@/pages/LoginPage";
 import DashboardPage from "@/pages/DashboardPage";
@@ -31,35 +32,37 @@ export default function App() {
               <AuthProvider>
                 <LearningModulesProvider>
                   <MarksProvider>
-                    <TooltipProvider>
-                      <Toaster />
-                      <Sonner />
-                      <BrowserRouter>
-                        <Routes>
-                          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                          <Route path="/login" element={<LoginPage />} />
+                    <WorkspaceDomainProvider>
+                      <TooltipProvider>
+                        <Toaster />
+                        <Sonner />
+                        <BrowserRouter>
+                          <Routes>
+                            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                            <Route path="/login" element={<LoginPage />} />
 
-                          <Route element={<ProtectedRoute />}>
-                            <Route element={<MainLayout />}>
-                              <Route path="/dashboard" element={<DashboardPage />} />
-                              {appRoutes
-                                .filter((route) => route.path !== "/dashboard")
-                                .map((route) => (
-                                  <Route
-                                    key={route.path}
-                                    element={<ProtectedRoute allowedRoles={route.roles} />}
-                                  >
-                                    <Route path={route.path} element={<ModulePage path={route.path} />} />
-                                  </Route>
-                                ))}
-                              <Route path="/unauthorized" element={<UnauthorizedPage />} />
+                            <Route element={<ProtectedRoute />}>
+                              <Route element={<MainLayout />}>
+                                <Route path="/dashboard" element={<DashboardPage />} />
+                                {appRoutes
+                                  .filter((route) => route.path !== "/dashboard")
+                                  .map((route) => (
+                                    <Route
+                                      key={route.path}
+                                      element={<ProtectedRoute allowedRoles={route.roles} />}
+                                    >
+                                      <Route path={route.path} element={<ModulePage path={route.path} />} />
+                                    </Route>
+                                  ))}
+                                <Route path="/unauthorized" element={<UnauthorizedPage />} />
+                              </Route>
                             </Route>
-                          </Route>
 
-                          <Route path="*" element={<NotFound />} />
-                        </Routes>
-                      </BrowserRouter>
-                    </TooltipProvider>
+                            <Route path="*" element={<NotFound />} />
+                          </Routes>
+                        </BrowserRouter>
+                      </TooltipProvider>
+                    </WorkspaceDomainProvider>
                   </MarksProvider>
                 </LearningModulesProvider>
               </AuthProvider>
